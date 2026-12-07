@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =====================================================================
+         EASY-TO-EDIT: PAGE TITLE
+         Change the title below to your school's name.
+    ====================================================================== -->
+    <title>NR School | Excellence in Education</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons via CDN for crisp, modern icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-primary-600 selection:text-white">
+
+    <!-- =====================================================================
+         NAVIGATION BAR (Sticky Header with Responsive Tabs)
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- School Logo & Name (Click to return Home) -->
+                <button onclick="switchTab('home')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary-600 to-primary-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <!-- EASY-TO-EDIT: School Name & Tagline -->
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight block leading-none" id="nav-school-name">Oakridge Academy</span>
+                        <span class="text-xs font-medium text-primary-600 tracking-wider uppercase mt-1 block">Inspiring Future Leaders</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center space-x-2" aria-label="Main Navigation">
+                    <button onclick="switchTab('home')" id="tab-btn-home" class="nav-tab px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 flex items-center gap-2 bg-primary-50 text-primary-700 font-semibold shadow-sm">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        Home
+                    </button>
+                    <button onclick="switchTab('achievements')" id="tab-btn-achievements" class="nav-tab px-5 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-4 h-4"></i>
+                        School Achievement
+                    </button>
+                    <button onclick="switchTab('contact')" id="tab-btn-contact" class="nav-tab px-5 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Contact
+                    </button>
+                </nav>
+
+                <!-- Quick CTA Button (Desktop) -->
+                <div class="hidden md:block">
+                    <button onclick="switchTab('contact')" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm hover:shadow transition-all">
+                        Admissions Open
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="switchTab('home'); toggleMobileMenu();" id="mobile-tab-btn-home" class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl font-semibold text-primary-700 bg-primary-50 flex items-center gap-3">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                Home
+            </button>
+            <button onclick="switchTab('achievements'); toggleMobileMenu();" id="mobile-tab-btn-achievements" class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-3">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+                School Achievement
+            </button>
+            <button onclick="switchTab('contact'); toggleMobileMenu();" id="mobile-tab-btn-contact" class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                Contact
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA (Contains the 3 Switchable Tab Views)
+    ====================================================================== -->
+    <main class="flex-grow">
+
+        <!-- *****************************************************************
+             TAB 1: HOME SECTION
+        ****************************************************************** -->
+        <section id="view-home" class="tab-view block">
+            
+            <!-- Hero Banner -->
+            <div class="relative bg-slate-900 overflow-hidden">
+                <!-- Background Image with Fallback & Dark Gradient Overlay -->
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80" 
+                         onerror="this.src='https://placehold.co/1920x800/1e3a8a/ffffff?text=School+Campus'"
+                         alt="School Campus" 
+                         class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-primary-900/75"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-xs sm:text-sm font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-accent-400 animate-pulse"></span>
+                            Admissions Open for Academic Year 2026–2027
+                        </span>
+                        
+                        <!-- EASY-TO-EDIT: Hero Headline & Motto -->
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                            NR School <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">Shaping the Future.</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8 max-w-2xl">
+                            At Oakridge International Academy, we nurture curiosity, creativity, and character through holistic education, modern facilities, and dedicated mentorship.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="switchTab('contact')" class="px-7 py-4 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-base shadow-lg shadow-primary-600/30 transition-all flex items-center justify-center gap-2">
+                                Apply for Admission
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="switchTab('achievements')" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm font-semibold text-base transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="award" class="w-5 h-5 text-accent-400"></i>
+                                Explore Achievements
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Bar (Overlapping Hero) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- EASY-TO-EDIT: School Statistics -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+                        <div class="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div class="font-heading text-3xl font-extrabold text-slate-900">1,850+</div>
+                        <div class="text-sm font-medium text-slate-500 mt-1">Happy Students</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="font-heading text-3xl font-extrabold text-slate-900">120+</div>
+                        <div class="text-sm font-medium text-slate-500 mt-1">Expert Faculty</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="font-heading text-3xl font-extrabold text-slate-900">25+</div>
+                        <div class="text-sm font-medium text-slate-500 mt-1">Years of Excellence</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                        </div>
+                        <div class="font-heading text-3xl font-extrabold text-slate-900">100%</div>
+                        <div class="text-sm font-medium text-slate-500 mt-1">Board Pass Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Us Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=Students+Learning'"
+                             alt="Students in classroom" 
+                             class="rounded-2xl shadow-xl w-full h-auto object-cover">
+                        <div class="hidden sm:block absolute -bottom-6 -right-6 bg-primary-600 text-white p-6 rounded-2xl shadow-lg max-w-xs">
+                            <p class="font-heading font-bold text-lg">"Education is the kindling of a flame, not the filling of a vessel."</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">About Our School</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6">
+                            A Safe, Inclusive & Inspiring Learning Environment
+                        </h2>
+                        <!-- EASY-TO-EDIT: About Us Description -->
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                            Founded in 2001, Oakridge International Academy combines rigorous academic standards with hands-on experiential learning. Our campus features smart classrooms, state-of-the-art science and robotics labs, a digital library, and expansive sports arenas.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-slate-700 font-medium">Personalized attention with a 15:1 student-teacher ratio</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-slate-700 font-medium">Dedicated STEM, AI & Robotics innovation labs</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-slate-700 font-medium">Comprehensive sports, music, and visual arts programs</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Academic Programs -->
+            <div class="bg-white border-t border-slate-200/80 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">Academic Pathways</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Programs Designed for Every Stage</h2>
+                        <p class="text-slate-600 mt-3">Structured curriculum tailored to build strong foundations from early childhood through senior secondary.</p>
+                    </div>
+
+                    <!-- EASY-TO-EDIT: Featured Programs Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Program 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/70 hover:border-primary-300 hover:shadow-lg transition-all">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-md">
+                                <i data-lucide="shapes" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Grades K – 5</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mt-4 mb-3">Primary Wing</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Activity-based foundational learning focusing on literacy, numeracy, environmental awareness, and creative expression in a joyful setting.
+                            </p>
+                        </div>
+
+                        <!-- Program 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/70 hover:border-primary-300 hover:shadow-lg transition-all">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 shadow-md">
+                                <i data-lucide="atom" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Grades 6 – 8</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mt-4 mb-3">Middle School</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Inquiry-driven exploration into sciences, coding, humanities, and leadership clubs that cultivate critical thinking and teamwork.
+                            </p>
+                        </div>
+
+                        <!-- Program 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200/70 hover:border-primary-300 hover:shadow-lg transition-all">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-6 shadow-md">
+                                <i data-lucide="compass" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Grades 9 – 12</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mt-4 mb-3">Senior Secondary</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Specialized streams in Science, Commerce, and Humanities with dedicated career counseling and university preparation mentorship.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             TAB 2: SCHOOL ACHIEVEMENT SECTION
+        ****************************************************************** -->
+        <section id="view-achievements" class="tab-view hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-primary-900 to-slate-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-accent-400 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i data-lucide="trophy" class="w-4 h-4"></i>
+                        Hall of Fame
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight">School Achievements & Honors</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-base sm:text-lg">
+                        Celebrating the hard work, talent, and dedication of our students and faculty across academics, sports, and cultural arenas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filter Buttons & Achievement Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                
+                <!-- Category Filter Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                    <button onclick="filterAchievements('all')" data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 text-white shadow-sm transition-all">
+                        All Achievements
+                    </button>
+                    <button onclick="filterAchievements('academic')" data-filter="academic" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        Academic Excellence
+                    </button>
+                    <button onclick="filterAchievements('sports')" data-filter="sports" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        Sports & Athletics
+                    </button>
+                    <button onclick="filterAchievements('cultural')" data-filter="cultural" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        Arts & Cultural
+                    </button>
+                </div>
+
+                <!-- =============================================================
+                     EASY-TO-EDIT: ACHIEVEMENT CARDS
+                     To add a new achievement, copy one <article> block below and
+                     set data-category="academic" | "sports" | "cultural".
+                ============================================================== -->
+                <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Achievement Card 1 (Academic) -->
+                    <article data-category="academic" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/2563eb/ffffff?text=National+Robotics+Champions'"
+                                 alt="Robotics Championship" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow">
+                                Academic
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2026
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="medal" class="w-4 h-4"></i>
+                                1st Place National Trophy
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">National STEM & Robotics Olympiad</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Our senior robotics squad secured 1st place among 140 schools nationwide for designing an autonomous solar-powered water purifier.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Achievement Card 2 (Sports) -->
+                    <article data-category="sports" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/059669/ffffff?text=Inter-State+Basketball'"
+                                 alt="Basketball Champions" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow">
+                                Sports
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2026
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="trophy" class="w-4 h-4"></i>
+                                Gold Medal Champions
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Inter-State U-17 Basketball Championship</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Undefeated throughout the tournament, our varsity basketball team clinched the state championship title with a thrilling final victory.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Achievement Card 3 (Cultural) -->
+                    <article data-category="cultural" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/d97706/ffffff?text=Symphony+Youth+Festival'"
+                                 alt="Symphony Orchestra" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white shadow">
+                                Cultural
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2025
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                Best Ensemble Award
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">National Youth Symphony & Arts Fest</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Our 35-piece student orchestra and choir received standing ovations and won the Best Original Composition & Ensemble Trophy.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Achievement Card 4 (Academic) -->
+                    <article data-category="academic" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/2563eb/ffffff?text=Board+Exam+Toppers'"
+                                 alt="Board Toppers" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow">
+                                Academic
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2025
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                100% Distinction Record
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">National Board Examinations Excellence</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                42 students scored above 95% aggregate, with three students ranking in the top 10 nationally in Mathematics and Computer Science.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Achievement Card 5 (Sports) -->
+                    <article data-category="sports" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/059669/ffffff?text=Aquatic+Meet+Winners'"
+                                 alt="Swimming Meet" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow">
+                                Sports
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2025
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="medal" class="w-4 h-4"></i>
+                                8 Gold & 5 Silver Medals
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Regional Aquatic & Track Meet</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Oakridge athletes broke two regional relay records and brought home the Overall Championship Shield for the third consecutive year.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Achievement Card 6 (Cultural) -->
+                    <article data-category="cultural" class="achievement-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x400/d97706/ffffff?text=Model+UN+Best+Delegation'"
+                                 alt="Model United Nations" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white shadow">
+                                Cultural
+                            </span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                                2025
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                                Best Delegation Trophy
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">International Youth Model UN</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                                Recognized for outstanding diplomacy, public speaking, and global policy drafting among 80 participating international institutions.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             TAB 3: CONTACT SECTION (NETLIFY FORMS READY)
+        ****************************************************************** -->
+        <section id="view-contact" class="tab-view hidden">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-primary-900 to-slate-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-primary-200 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        Get In Touch
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight">Contact Us & Admissions</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-base sm:text-lg">
+                        Have questions about admissions, campus tours, or academic programs? Send us a message and our administration team will respond promptly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Left Column: School Contact Information (5 cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+                            <h2 class="font-heading text-2xl font-bold text-slate-900 mb-6">Campus Information</h2>
+                            
+                            <!-- EASY-TO-EDIT: School Contact Details -->
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-slate-900">Campus Address</h3>
+                                        <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                            1200 Knowledge Park Avenue,<br>
+                                            Gangavathi, Karnataka.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-slate-900">Phone & Admissions Desk</h3>
+                                        <p class="text-slate-600 text-sm mt-1">
+                                            Main Office: +91 12345678990 <br>
+                                            Admissions: +91 9876543210
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-slate-900">Email Addresses</h3>
+                                        <p class="text-slate-600 text-sm mt-1">
+                                            General: demo@gmail.com <br>
+                                            Admissions: demo@gmail.com
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-slate-900">Office Hours</h3>
+                                        <p class="text-slate-600 text-sm mt-1">
+                                            Monday – Friday: 9:00 AM – 4:30 PM<br>
+                                            Saturday: 9:00 AM – 4:00 PM (Admissions Only)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Netlify-Ready Contact Form (7 cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+                            <h2 class="font-heading text-2xl font-bold text-slate-900 mb-2">Send Us a Message</h2>
+                            <p class="text-slate-500 text-sm mb-8">Fill out the form below. Submissions are automatically captured in your Netlify Forms dashboard.</p>
+
+                            <!-- Success Notification Banner (Shown upon AJAX submission) -->
+                            <div id="form-success-banner" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm">Thank you! Your message has been received.</h4>
+                                    <p class="text-xs mt-1 text-emerald-700">Our school administration office will contact you shortly.</p>
+                                </div>
+                            </div>
+
+                            <!-- Error Notification Banner -->
+                            <div id="form-error-banner" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 flex items-start gap-3">
+                                <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm">Submission Notice</h4>
+                                    <p class="text-xs mt-1 text-red-700" id="form-error-text">Please deploy this site to Netlify to enable live form submissions.</p>
+                                </div>
+                            </div>
+
+                            <!-- =========================================================
+                                 NETLIFY FORMS CONFIGURATION:
+                                 - name="contact" identifies the form in Netlify UI
+                                 - data-netlify="true" enables automatic form handling
+                                 - netlify-honeypot="bot-field" prevents spam
+                            ========================================================== -->
+                            <form id="netlify-contact-form" 
+                                  name="contact" 
+                                  method="POST" 
+                                  data-netlify="true" 
+                                  netlify-honeypot="bot-field" 
+                                  class="space-y-5">
+                                
+                                <!-- Hidden input required for Netlify static form detection -->
+                                <input type="hidden" name="form-name" value="contact" />
+                                
+                                <!-- Honeypot spam protection field (hidden from humans) -->
+                                <p class="hidden">
+                                    <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+                                </p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="parent-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Parent / Student Name *</label>
+                                        <input type="text" id="parent-name" name="name" required placeholder="e.g. Rahul Sharma"
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address *</label>
+                                        <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210"
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label for="inquiry-type" class="block text-sm font-semibold text-slate-700 mb-1.5">Inquiry Category</label>
+                                        <select id="inquiry-type" name="inquiry_type"
+                                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
+                                            <option value="Admissions 2026-27">Admissions 2026–27</option>
+                                            <option value="Campus Visit / Tour">Schedule a Campus Tour</option>
+                                            <option value="Academic Query">Academic Query</option>
+                                            <option value="General Inquiry">General Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Message *</label>
+                                    <textarea id="message" name="message" rows="4" required placeholder="Tell us the grade you are applying for or any questions you have..."
+                                              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition"></textarea>
+                                </div>
+
+                                <button type="submit" id="submit-btn"
+                                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Submit Message</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg bg-primary-600 flex items-center justify-center text-white">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-heading font-bold text-lg text-white">Oakridge International Academy</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                    <button onclick="switchTab('home')" class="hover:text-white transition">Home</button>
+                    <button onclick="switchTab('achievements')" class="hover:text-white transition">School Achievement</button>
+                    <button onclick="switchTab('contact')" class="hover:text-white transition">Contact</button>
+                </div>
+
+                <p class="text-xs text-slate-500">
+                    &copy; <span id="current-year">2026</span> Oakridge International Academy. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT (Tab Switching, Filtering, Netlify AJAX)
+    ====================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set current year in footer automatically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        /**
+         * Switches between 'home', 'achievements', and 'contact' tabs smoothly
+         */
+        function switchTab(tabName) {
+            // 1. Hide all tab views
+            const views = document.querySelectorAll('.tab-view');
+            views.forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('block');
+            });
+
+            // 2. Show selected tab view
+            const activeView = document.getElementById(`view-${tabName}`);
+            if (activeView) {
+                activeView.classList.remove('hidden');
+                activeView.classList.add('block');
+            }
+
+            // 3. Update Desktop Navigation Active Styles
+            const desktopTabs = document.querySelectorAll('.nav-tab');
+            desktopTabs.forEach(btn => {
+                btn.classList.remove('bg-primary-50', 'text-primary-700', 'font-semibold', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+            });
+
+            const activeDesktopBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+                activeDesktopBtn.classList.add('bg-primary-50', 'text-primary-700', 'font-semibold', 'shadow-sm');
+            }
+
+            // 4. Update Mobile Navigation Active Styles
+            const mobileTabs = document.querySelectorAll('.mobile-nav-tab');
+            mobileTabs.forEach(btn => {
+                btn.classList.remove('bg-primary-50', 'text-primary-700', 'font-semibold');
+                btn.classList.add('text-slate-600', 'font-medium');
+            });
+
+            const activeMobileBtn = document.getElementById(`mobile-tab-btn-${tabName}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.remove('text-slate-600', 'font-medium');
+                activeMobileBtn.classList.add('bg-primary-50', 'text-primary-700', 'font-semibold');
+            }
+
+            // 5. Scroll smoothly to top of page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggles the mobile hamburger menu
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /**
+         * Filters achievement cards by category ('all', 'academic', 'sports', 'cultural')
+         */
+        function filterAchievements(category) {
+            const cards = document.querySelectorAll('.achievement-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update active filter button style
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-primary-600', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-primary-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                }
+            });
+
+            // Show/hide cards based on category
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        /**
+         * Handles Netlify Form submission asynchronously so the user stays on the page
+         * without reloading or losing their active tab state.
+         */
+        const contactForm = document.getElementById('netlify-contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submit-btn');
+                const successBanner = document.getElementById('form-success-banner');
+                const errorBanner = document.getElementById('form-error-banner');
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>Sending...</span>';
+                successBanner.classList.add('hidden');
+                errorBanner.classList.add('hidden');
+
+                const formData = new FormData(contactForm);
+
+                fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(formData).toString()
+                })
+                .then(response => {
+                    if (response.ok) {
+                        successBanner.classList.remove('hidden');
+                        contactForm.reset();
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                })
+                .catch(() => {
+                    // Fallback notice when testing locally outside Netlify
+                    errorBanner.classList.remove('hidden');
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Submit Message</span>';
+                    lucide.createIcons();
+                });
+            });
+        }
+    </script>
+</body>
+</html>
