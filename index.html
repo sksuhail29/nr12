@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT HERE: School Title -->
+  <title>NR CBSE School | Gangavathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tab-panel { display: none; animation: fadeIn 0.3s ease-in-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- NAVIGATION BAR -->
+  <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- EDIT HERE: School Name & Tagline -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-400 text-indigo-950 font-extrabold flex items-center justify-center text-lg shadow">
+          NR
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-wide leading-tight">NR CBSE School</h1>
+          <p class="text-xs text-indigo-200">Gangavathi, Karnataka • Learn with Fun</p>
+        </div>
+      </div>
+
+      <!-- TAB BUTTONS -->
+      <nav class="flex gap-2 bg-indigo-950/60 p-1.5 rounded-xl">
+        <button onclick="switchTab('home')" id="btn-home"
+          class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-indigo-950 transition">
+          Home
+        </button>
+        <button onclick="switchTab('achievements')" id="btn-achievements"
+          class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-indigo-100 hover:bg-indigo-800 transition">
+          School Achievement
+        </button>
+        <button onclick="switchTab('contact')" id="btn-contact"
+          class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-indigo-100 hover:bg-indigo-800 transition">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-8">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-panel active space-y-10">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-indigo-800 via-indigo-700 to-blue-700 text-white rounded-2xl p-8 md:p-12 shadow-lg">
+        <!-- EDIT HERE: Main Welcome Text -->
+        <span class="inline-block bg-amber-400 text-indigo-950 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+          Admissions Open 2026–27
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
+          Shaping Bright Futures at NR CBSE School
+        </h2>
+        <p class="text-indigo-100 text-base md:text-lg max-w-2xl mb-6">
+          Quality CBSE education in Gangavathi combining strong academics, modern digital classrooms, and joyful learning experiences for every child.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchTab('contact')"
+            class="bg-amber-400 hover:bg-amber-300 text-indigo-950 font-bold px-6 py-3 rounded-xl shadow transition">
+            Enquire for Admission
+          </button>
+          <button onclick="switchTab('achievements')"
+            class="bg-white/15 hover:bg-white/25 text-white font-semibold px-6 py-3 rounded-xl transition">
+            View Our Achievements
+          </button>
+        </div>
+      </div>
+
+      <!-- Key Highlights -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- EDIT HERE: School Stats -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-3xl font-extrabold text-indigo-700">100%</p>
+          <p class="text-sm text-slate-600 mt-1">Board Pass Result</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-3xl font-extrabold text-indigo-700">25+</p>
+          <p class="text-sm text-slate-600 mt-1">Experienced Faculty</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-3xl font-extrabold text-indigo-700">Smart</p>
+          <p class="text-sm text-slate-600 mt-1">Digital Classrooms</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center">
+          <p class="text-3xl font-extrabold text-indigo-700">Sports</p>
+          <p class="text-sm text-slate-600 mt-1">& Cultural Activities</p>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- EDIT HERE: Feature Cards -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg mb-4">1</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">CBSE Curriculum</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Structured conceptual teaching aligned with NEP guidelines, focusing on understanding rather than rote memorization.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-4">2</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Parent Connect</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Regular academic updates, attendance tracking, and direct communication between teachers and parents.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-4">3</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Safe & Caring Campus</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Disciplined, supportive environment encouraging curiosity, confidence, and moral values in every student.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SCHOOL ACHIEVEMENT ==================== -->
+    <section id="tab-achievements" class="tab-panel space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">School Achievements</h2>
+        <p class="text-slate-600 mt-1">Celebrating the academic, sports, and cultural milestones of our students.</p>
+      </div>
+
+      <!-- EDIT HERE: Add or Edit Achievement Cards -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-amber-400">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Academics • 2025–26</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">100% Class X CBSE Board Results</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Our students achieved a 100% pass record with multiple distinctions in Mathematics, Science, and Social Science.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-indigo-600">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Science & Innovation</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">District-Level Science Exhibition Winners</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            First prize for working models on renewable energy and sustainable agriculture presented by Class 9 students.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Sports</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Taluk & District Athletics Champions</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Gold and silver medals in Kho-Kho, Kabaddi, and track events at inter-school tournaments in Koppal district.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-rose-500">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Co-Curricular</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Quiz & Debate Competition Honors</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Recognized for excellence in general knowledge quizzes, essay writing, and cultural performances.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CONTACT ==================== -->
+    <section id="tab-contact" class="tab-panel space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Contact Us</h2>
+        <p class="text-slate-600 mt-1">Reach out for admissions, campus visits, or general queries.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- School Contact Info -->
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 space-y-5">
+          <!-- EDIT HERE: Address, Phone, Hours -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">School Address</h3>
+            <p class="text-slate-800 font-medium mt-1">NR CBSE School, Gangavathi, Koppal District, Karnataka</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">Phone / WhatsApp</h3>
+            <p class="text-slate-800 font-medium mt-1">+91 94805 67575</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">Office Hours</h3>
+            <p class="text-slate-800 font-medium mt-1">Monday – Saturday: 9:00 AM – 4:30 PM</p>
+          </div>
+          <div class="pt-2">
+            <a href="https://wa.me/919480567575" target="_blank"
+              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-lg transition">
+              Chat Directly on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- WhatsApp-Connected Enquiry Form (Works 100% on GitHub Pages) -->
+        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+          <h3 class="text-lg font-bold text-slate-900 mb-4">Send an Enquiry</h3>
+          <form onsubmit="sendWhatsAppEnquiry(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Parent / Student Name</label>
+              <input type="text" id="inq-name" required placeholder="Enter full name"
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mobile Number</label>
+              <input type="tel" id="inq-phone" required placeholder="Enter 10-digit mobile number"
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Class / Subject</label>
+              <select id="inq-type"
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-600 outline-none bg-white">
+                <option value="Admission Enquiry">Admission Enquiry</option>
+                <option value="Fee Structure">Fee Structure</option>
+                <option value="Transport / Facilities">Transport / Facilities</option>
+                <option value="General Query">General Query</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+              <textarea id="inq-msg" rows="3" required placeholder="Write your question here..."
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-600 outline-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 rounded-lg shadow transition">
+              Send Enquiry via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-sm py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 NR CBSE School, Gangavathi. All rights reserved.</p>
+      <p class="text-slate-500">Learn with Fun</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR TABS & WHATSAPP FORM -->
+  <script>
+    function switchTab(tabName) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      // Reset all buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-indigo-950');
+        btn.classList.add('text-indigo-100', 'hover:bg-indigo-800');
+      });
+      // Activate selected tab & button
+      document.getElementById('tab-' + tabName).classList.add('active');
+      const activeBtn = document.getElementById('btn-' + tabName);
+      activeBtn.classList.remove('text-indigo-100', 'hover:bg-indigo-800');
+      activeBtn.classList.add('bg-amber-400', 'text-indigo-950');
+    }
+
+    function sendWhatsAppEnquiry(event) {
+      event.preventDefault();
+      // EDIT HERE: Change WhatsApp number if needed (keep 91 country code)
+      const schoolWhatsApp = "919480567575";
+      const name = document.getElementById('inq-name').value.trim();
+      const phone = document.getElementById('inq-phone').value.trim();
+      const type = document.getElementById('inq-type').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+
+      const text = `*NR CBSE School Website Enquiry*%0A`
+        + `*Name:* ${encodeURIComponent(name)}%0A`
+        + `*Phone:* ${encodeURIComponent(phone)}%0A`
+        + `*Topic:* ${encodeURIComponent(type)}%0A`
+        + `*Message:* ${encodeURIComponent(msg)}`;
+
+      window.open(`https://wa.me/${schoolWhatsApp}?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
